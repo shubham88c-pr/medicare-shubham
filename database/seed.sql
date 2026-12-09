@@ -16,6 +16,9 @@
 
 BEGIN;
 
+-- "today" must be the clinic's today, whatever timezone the database server runs in
+SET LOCAL TIME ZONE 'Asia/Kolkata';
+
 TRUNCATE reviews, symptom_map, lab_bookings, lab_tests, order_items, orders,
          prescription_items, prescriptions, appointments, medicines,
          patients, doctors, users

@@ -1,0 +1,26 @@
+# dependencies
+node_modules/
+
+# secrets: never commit real env files (commit the .env.example files instead)
+.env
+.env.*
+!.env.example
+
+# build output
+dist/
+build/
+coverage/
+
+# archives (share the project through Git, never as a zip/rar)
+*.rar
+*.zip
+
+# logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
