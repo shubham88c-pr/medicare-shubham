@@ -1,0 +1,2102 @@
+{
+  "info": {
+    "name": "MediCare API",
+    "description": "Run one of the \"Login as ...\" requests first; it saves the JWT in {{token}}. Change {{baseUrl}} if your backend runs elsewhere.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5000/api/v1"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "0. Sign in (pick a role)",
+      "item": [
+        {
+          "name": "Login as Patient (Priya)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('signed in', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('token', pm.response.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"priya@medicare.in\",\n  \"password\": \"patient123\",\n  \"role\": \"PATIENT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Run this first. It stores the token in the collection variable {{token}} used by every other request."
+          }
+        },
+        {
+          "name": "Login as Doctor (Dr. Rao)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('signed in', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('token', pm.response.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"dr.rao@medicare.in\",\n  \"password\": \"doctor123\",\n  \"role\": \"DOCTOR\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Run this first. It stores the token in the collection variable {{token}} used by every other request."
+          }
+        },
+        {
+          "name": "Login as Pharmacist",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('signed in', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('token', pm.response.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"pharma@medicare.in\",\n  \"password\": \"pharma123\",\n  \"role\": \"PHARMACIST\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Run this first. It stores the token in the collection variable {{token}} used by every other request."
+          }
+        },
+        {
+          "name": "Login as Admin",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('signed in', () => pm.response.to.have.status(200));",
+                  "pm.collectionVariables.set('token', pm.response.json().token);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "auth": {
+              "type": "noauth"
+            },
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@medicare.in\",\n  \"password\": \"admin123\",\n  \"role\": \"ADMIN\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "description": "Run this first. It stores the token in the collection variable {{token}} used by every other request."
+          }
+        }
+      ]
+    },
+    {
+      "name": "System",
+      "item": [
+        {
+          "name": "GET /health",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Liveness check. Also reports whether the database answers.\n\nWho: Public (no token)",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "GET /meta",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/meta",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "meta"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "The clinic's timezone and current date/time, so date pickers agree with the server's \"today\".\n\nWho: Public (no token)",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST /auth/register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Public registration. Always creates a **PATIENT**; a `role` in the body is ignored.\n\nWho: Public (no token)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Ravi Kumar\",\n  \"email\": \"ravi@example.com\",\n  \"phone\": \"9876543210\",\n  \"password\": \"ravi1234\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "POST /auth/login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Sign in. `role` is optional: the role card chosen on the login screen, checked after the password.\n\nWho: Public (no token)",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"priya@medicare.in\",\n  \"password\": \"patient123\",\n  \"role\": \"PATIENT\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "GET /auth/me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/auth/me",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "The signed-in user (reloaded from the database on every request).\n\nWho: Any signed-in user"
+          }
+        },
+        {
+          "name": "PATCH /auth/password",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/auth/password",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth",
+                "password"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Change your own password.\n\nWho: Any signed-in user",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"currentPassword\": \"patient123\",\n  \"newPassword\": \"patient456\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /profile",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "profile"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Your account plus your patient or doctor profile.\n\nWho: Any signed-in user"
+          }
+        },
+        {
+          "name": "PUT /profile",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/profile",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "profile"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Edit your own profile. Patients: health details. Doctors: specialization, fee, bio, timings. Pharmacists and admins: name and phone only. Role, email and status cannot be changed here.\n\nWho: Any signed-in user",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Priya Patel\",\n  \"phone\": \"9811122233\",\n  \"age\": 29,\n  \"gender\": \"FEMALE\",\n  \"bloodGroup\": \"B+\",\n  \"allergies\": \"Penicillin\",\n  \"address\": \"Delhi\",\n  \"emergencyContact\": \"9822233344\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Doctors",
+      "item": [
+        {
+          "name": "GET /doctors",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/doctors",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "doctors"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "fever",
+                  "disabled": true
+                },
+                {
+                  "key": "specialization",
+                  "value": "Cardiologist",
+                  "disabled": true
+                },
+                {
+                  "key": "minExperience",
+                  "value": "5",
+                  "disabled": true
+                },
+                {
+                  "key": "minRating",
+                  "value": "4",
+                  "disabled": true
+                },
+                {
+                  "key": "minFee",
+                  "value": "300",
+                  "disabled": true
+                },
+                {
+                  "key": "maxFee",
+                  "value": "900",
+                  "disabled": true
+                },
+                {
+                  "key": "availability",
+                  "value": "today | tomorrow",
+                  "disabled": true
+                },
+                {
+                  "key": "sort",
+                  "value": "rating | fee_asc | fee_desc | experience",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "Search doctors. Deactivated doctors never appear.\n\nWho: Patient, Admin"
+          }
+        },
+        {
+          "name": "GET /doctors/specializations",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/doctors/specializations",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "doctors",
+                "specializations"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Specializations that have at least one bookable doctor (for the filter chips).\n\nWho: Patient, Admin"
+          }
+        },
+        {
+          "name": "GET /doctors/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/doctors/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "doctors",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Doctor profile with timings, weekly off days, next slot and recent reviews.\n\nWho: Patient, Admin"
+          }
+        },
+        {
+          "name": "GET /doctors/:id/slots",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/doctors/:id/slots",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "doctors",
+                ":id",
+                "slots"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-12-15",
+                  "disabled": false
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Live slots for one date. Each slot is `AVAILABLE`, `BOOKED` or `PAST`. A day off returns `dayOff: true` and no slots.\n\nWho: Patient, Admin"
+          }
+        },
+        {
+          "name": "GET /doctors/:id/availability",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/doctors/:id/availability",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "doctors",
+                ":id",
+                "availability"
+              ],
+              "query": [
+                {
+                  "key": "from",
+                  "value": "2026-12-08",
+                  "disabled": true
+                },
+                {
+                  "key": "days",
+                  "value": "30",
+                  "disabled": true
+                }
+              ],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Per-day summary for the booking calendar.\n\nWho: Patient, Admin"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Appointments",
+      "item": [
+        {
+          "name": "POST /appointments",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/appointments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Book a slot. A patient books for themselves (any `patientId` is ignored). An admin must send `patientId`.\n\nWho: Patient, Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"doctorId\": 1,\n  \"date\": \"2026-12-15\",\n  \"time\": \"10:00\",\n  \"reason\": \"Chest pain since 2 days\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /appointments/mine",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/appointments/mine",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments",
+                "mine"
+              ],
+              "query": [
+                {
+                  "key": "view",
+                  "value": "upcoming | past | all",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "CONFIRMED",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "search",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "Your appointments. `view`: upcoming (confirmed and in the future), past, all.\n\nWho: Patient"
+          }
+        },
+        {
+          "name": "GET /appointments",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/appointments",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments"
+              ],
+              "query": [
+                {
+                  "key": "view",
+                  "value": "all",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "COMPLETED",
+                  "disabled": true
+                },
+                {
+                  "key": "doctorId",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "date",
+                  "value": "2026-12-08",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "search",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "Doctor: your own appointments. Admin: all appointments, optionally for one `doctorId`.\n\nWho: Doctor, Admin"
+          }
+        },
+        {
+          "name": "GET /appointments/queue",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/appointments/queue",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments",
+                "queue"
+              ],
+              "query": [
+                {
+                  "key": "date",
+                  "value": "2026-12-08",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "The doctor's queue for a day (default today), in slot order, with a summary.\n\nWho: Doctor"
+          }
+        },
+        {
+          "name": "GET /appointments/stats",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/appointments/stats",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments",
+                "stats"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Numbers for the doctor's dashboard cards.\n\nWho: Doctor"
+          }
+        },
+        {
+          "name": "GET /appointments/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/appointments/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "One appointment. Someone else's appointment looks like it does not exist.\n\nWho: Patient, Doctor, Admin"
+          }
+        },
+        {
+          "name": "PATCH /appointments/:id/cancel",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/appointments/:id/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments",
+                ":id",
+                "cancel"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Cancel a future confirmed appointment and release the slot.\n\nWho: Patient, Admin"
+          }
+        },
+        {
+          "name": "PATCH /appointments/:id/reschedule",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/appointments/:id/reschedule",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments",
+                ":id",
+                "reschedule"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Move a future confirmed appointment to another valid free slot of the same doctor.\n\nWho: Patient, Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"date\": \"2026-12-16\",\n  \"time\": \"11:00\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /appointments/:id/status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/appointments/:id/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "appointments",
+                ":id",
+                "status"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Mark a visit COMPLETED or NO_SHOW. Doctors: own patients only. Only CONFIRMED visits that are not on a later day.\n\nWho: Doctor, Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"COMPLETED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Prescriptions",
+      "item": [
+        {
+          "name": "POST /prescriptions",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/prescriptions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prescriptions"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Write the prescription for a COMPLETED visit of your own patient. One per visit.\n\nWho: Doctor",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentId\": 4,\n  \"notes\": \"Drink warm water.\",\n  \"items\": [\n    {\n      \"medicineId\": 1,\n      \"dose\": \"1 tab\",\n      \"frequency\": \"Twice daily\",\n      \"duration\": \"5 days\",\n      \"quantity\": 10\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PUT /prescriptions/:id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/prescriptions/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prescriptions",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Replace advice and medicines of your own prescription (all or nothing).\n\nWho: Doctor",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"notes\": \"Updated advice\",\n  \"items\": [\n    {\n      \"medicineId\": 1,\n      \"dose\": \"1 tab\",\n      \"frequency\": \"Once daily\",\n      \"duration\": \"3 days\",\n      \"quantity\": 3\n    }\n  ]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /prescriptions",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/prescriptions",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prescriptions"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "medicine, patient or doctor",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "Patient: own. Doctor: ones you wrote. Admin: all (read only).\n\nWho: Patient, Doctor, Admin"
+          }
+        },
+        {
+          "name": "GET /prescriptions/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/prescriptions/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "prescriptions",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Full prescription with medicines, doses, prices and whether each can be ordered.\n\nWho: Patient, Doctor, Admin"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Pharmacy",
+      "item": [
+        {
+          "name": "GET /medicines",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/medicines",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "medicines"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "para",
+                  "disabled": true
+                },
+                {
+                  "key": "category",
+                  "value": "Analgesic",
+                  "disabled": true
+                },
+                {
+                  "key": "stock",
+                  "value": "in | low | out | expired",
+                  "disabled": true
+                },
+                {
+                  "key": "ids",
+                  "value": "1,2,3",
+                  "disabled": true
+                },
+                {
+                  "key": "includeInactive",
+                  "value": "true",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "12",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "The medicine master list with live stock status (`IN_STOCK`, `LOW_STOCK` under 10, `OUT_OF_STOCK`) and expiry flags. Deactivated medicines are hidden except for pharmacists/admins who pass `includeInactive=true`.\n\nWho: Any signed-in user"
+          }
+        },
+        {
+          "name": "GET /medicines/categories",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/medicines/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "medicines",
+                "categories"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Distinct categories of active medicines.\n\nWho: Any signed-in user"
+          }
+        },
+        {
+          "name": "POST /medicines",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/medicines",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "medicines"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Add a medicine.\n\nWho: Pharmacist, Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cough Syrup 100ml\",\n  \"category\": \"Cough & Cold\",\n  \"description\": \"For dry cough\",\n  \"price\": 85.5,\n  \"stock\": 30,\n  \"expiryDate\": \"2030-01-01\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PUT /medicines/:id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/medicines/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "medicines",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Edit a medicine, or reactivate it with `isActive: true`.\n\nWho: Pharmacist, Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Cough Syrup 100ml\",\n  \"category\": \"Cough & Cold\",\n  \"description\": \"\",\n  \"price\": 90,\n  \"stock\": 25,\n  \"expiryDate\": \"2030-01-01\",\n  \"isActive\": true\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "DELETE /medicines/:id",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/medicines/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "medicines",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Soft delete (deactivate). History keeps pointing at the row.\n\nWho: Pharmacist, Admin"
+          }
+        },
+        {
+          "name": "POST /medicines/:id/restock",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/medicines/:id/restock",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "medicines",
+                ":id",
+                "restock"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Add units to the stock atomically.\n\nWho: Pharmacist, Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"quantity\": 25\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST /orders",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Place an order. One transaction locks the medicine rows, checks stock and expiry, subtracts stock and writes the order. Prices come from the database.\n\nWho: Patient",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"items\": [\n    {\n      \"medicineId\": 1,\n      \"quantity\": 2\n    },\n    {\n      \"medicineId\": 6,\n      \"quantity\": 1\n    }\n  ],\n  \"prescriptionId\": 1\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /orders/mine",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/orders/mine",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                "mine"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "PENDING | DELIVERED | CANCELLED",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "Your orders.\n\nWho: Patient"
+          }
+        },
+        {
+          "name": "GET /orders/:id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/orders/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "One order with its lines. Patients: own only.\n\nWho: Patient, Pharmacist, Admin"
+          }
+        },
+        {
+          "name": "PATCH /orders/:id/cancel",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/orders/:id/cancel",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "orders",
+                ":id",
+                "cancel"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Cancel a PENDING order and return the stock (once).\n\nWho: Patient, Pharmacist, Admin"
+          }
+        },
+        {
+          "name": "GET /pharmacy/dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pharmacy/dashboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pharmacy",
+                "dashboard"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Pharmacist dashboard: counts, low-stock and expired alerts, pending orders.\n\nWho: Pharmacist, Admin"
+          }
+        },
+        {
+          "name": "GET /pharmacy/orders",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pharmacy/orders",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pharmacy",
+                "orders"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "PENDING",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "priya or #2",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "All orders. Search by patient name or order number.\n\nWho: Pharmacist, Admin"
+          }
+        },
+        {
+          "name": "PATCH /pharmacy/orders/:id/fulfil",
+          "request": {
+            "method": "PATCH",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/pharmacy/orders/:id/fulfil",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "pharmacy",
+                "orders",
+                ":id",
+                "fulfil"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Pending to Delivered.\n\nWho: Pharmacist, Admin"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lab",
+      "item": [
+        {
+          "name": "GET /lab-tests",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lab-tests",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lab-tests"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "thyroid",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "20",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "The lab test catalogue.\n\nWho: Any signed-in user"
+          }
+        },
+        {
+          "name": "POST /lab-bookings",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/lab-bookings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lab-bookings"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Patient: book for yourself. Doctor: order for the patient of one of your own visits (`appointmentId` required).\n\nWho: Patient, Doctor",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"labTestId\": 1,\n  \"bookingDate\": \"2026-12-09\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /lab-bookings",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lab-bookings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lab-bookings"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "BOOKED | SAMPLE_COLLECTED | REPORT_READY",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "test or patient",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "Patient: own. Doctor: tests you ordered. Admin: all.\n\nWho: Patient, Doctor, Admin"
+          }
+        },
+        {
+          "name": "PATCH /lab-bookings/:id/status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/lab-bookings/:id/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lab-bookings",
+                ":id",
+                "status"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Move a booking forward one step: BOOKED, then SAMPLE_COLLECTED, then REPORT_READY.\n\nWho: Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"SAMPLE_COLLECTED\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /lab-bookings/:id/report",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/lab-bookings/:id/report",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "lab-bookings",
+                ":id",
+                "report"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Download the (simulated) report as a PDF once the booking is REPORT_READY.\n\nWho: Patient, Doctor, Admin"
+          }
+        },
+        {
+          "name": "POST /reviews",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/reviews",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "reviews"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Review a COMPLETED visit once. The doctor's rating is recomputed from the real reviews.\n\nWho: Patient",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"appointmentId\": 5,\n  \"rating\": 5,\n  \"comment\": \"Clear explanation\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /patients/me/dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/patients/me/dashboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "patients",
+                "me",
+                "dashboard"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Patient dashboard: KPIs, next appointment, recent visits and notifications (all derived from real data).\n\nWho: Patient"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Admin",
+      "item": [
+        {
+          "name": "GET /admin/dashboard",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/dashboard",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "dashboard"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "KPIs, chart data (7-day appointments, patients by department, 7-day revenue) and tables.\n\nWho: Admin"
+          }
+        },
+        {
+          "name": "GET /admin/users",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/users",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "users"
+              ],
+              "query": [
+                {
+                  "key": "role",
+                  "value": "DOCTOR",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "active | inactive",
+                  "disabled": true
+                },
+                {
+                  "key": "q",
+                  "value": "name, email, phone",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "limit",
+                  "value": "10",
+                  "disabled": true
+                }
+              ],
+              "variable": []
+            },
+            "description": "List accounts with role, status and search filters.\n\nWho: Admin"
+          }
+        },
+        {
+          "name": "POST /admin/doctors",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/doctors",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "doctors"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Create a doctor account and profile (this is how doctors are created). Default timings Mon to Fri unless `timings` is sent.\n\nWho: Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dr. Sunita Verma\",\n  \"email\": \"dr.verma@medicare.in\",\n  \"password\": \"doctor123\",\n  \"phone\": \"9876500001\",\n  \"specialization\": \"Gynecologist\",\n  \"qualifications\": \"MBBS, MS\",\n  \"experienceYears\": 10,\n  \"consultationFee\": 750,\n  \"bio\": \"Women's health\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PUT /admin/doctors/:id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/doctors/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "doctors",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Edit a doctor. `:id` is the **user** id.\n\nWho: Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dr. Sunita Verma\",\n  \"phone\": \"9876500001\",\n  \"specialization\": \"Gynecologist\",\n  \"qualifications\": \"MBBS, MS\",\n  \"experienceYears\": 11,\n  \"consultationFee\": 800,\n  \"bio\": null\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST /admin/patients",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/patients",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "patients"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Create a patient account.\n\nWho: Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Meena Rao\",\n  \"email\": \"meena@example.com\",\n  \"password\": \"meena123\",\n  \"phone\": \"9876500002\",\n  \"age\": 41,\n  \"gender\": \"FEMALE\",\n  \"bloodGroup\": \"A+\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PUT /admin/patients/:id",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/patients/:id",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "patients",
+                ":id"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Edit a patient. `:id` is the **user** id.\n\nWho: Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Meena Rao\",\n  \"phone\": \"9876500002\",\n  \"age\": 42\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "POST /admin/staff",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/staff",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "staff"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "description": "Create a PHARMACIST or ADMIN account.\n\nWho: Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Pharmacy Lead\",\n  \"email\": \"lead@medicare.in\",\n  \"password\": \"lead1234\",\n  \"role\": \"PHARMACIST\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "PATCH /admin/users/:id/status",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/admin/users/:id/status",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "users",
+                ":id",
+                "status"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "id",
+                  "value": "1"
+                }
+              ]
+            },
+            "description": "Activate or deactivate any account (not your own). Deactivating a doctor also hides them from search; existing appointments stay. Sessions stop working immediately.\n\nWho: Admin",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"active\": false\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "GET /admin/search",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/search",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "priya",
+                  "disabled": false
+                }
+              ],
+              "variable": []
+            },
+            "description": "Search people, appointments, medicines, orders and prescriptions at once.\n\nWho: Admin"
+          }
+        },
+        {
+          "name": "GET /admin/export/:type",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/admin/export/:type",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "admin",
+                "export",
+                ":type"
+              ],
+              "query": [],
+              "variable": [
+                {
+                  "key": "type",
+                  "value": "patients"
+                }
+              ]
+            },
+            "description": "CSV export. `type`: appointments, patients, doctors, orders, medicines. Cells that start with `=`, `+`, `-` or `@` are neutralised against CSV injection.\n\nWho: Admin"
+          }
+        }
+      ]
+    }
+  ]
+}
